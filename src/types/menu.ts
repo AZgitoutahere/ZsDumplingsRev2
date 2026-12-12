@@ -9,6 +9,8 @@ export interface MenuItem {
   imageKey?: string
   imageUrl?: string
   badge?: string
+  vegetarian?: boolean
+  glutenFree?: boolean
   active: boolean
   soldOut: boolean
 }

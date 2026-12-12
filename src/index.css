@@ -97,3 +97,7 @@ body {
     height: 160px !important;
   }
 }
+
+@media (max-width: 480px) {
+  .side-grid { grid-template-columns: 1fr !important; }
+}

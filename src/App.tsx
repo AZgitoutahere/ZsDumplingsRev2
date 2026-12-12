@@ -35,6 +35,30 @@ const INPUT = {
   transition: 'border-color 0.2s',
 }
 
+function DietaryBadges({ vegetarian, glutenFree }: { vegetarian?: boolean; glutenFree?: boolean }) {
+  if (!vegetarian && !glutenFree) return null
+  return (
+    <span style={{ display: 'inline-flex', gap: 5, alignItems: 'center', flexWrap: 'wrap' }}>
+      {vegetarian && (
+        <span title="Vegetarian" aria-label="Vegetarian" style={{
+          fontSize: 9, fontWeight: 700, letterSpacing: '0.08em',
+          padding: '3px 6px', borderRadius: 2,
+          color: '#9ee65f', border: '1px solid rgba(158,230,95,0.45)',
+          backgroundColor: 'rgba(158,230,95,0.08)', whiteSpace: 'nowrap',
+        }}>🌿 VEG</span>
+      )}
+      {glutenFree && (
+        <span title="Gluten Free" aria-label="Gluten Free" style={{
+          fontSize: 9, fontWeight: 700, letterSpacing: '0.08em',
+          padding: '3px 6px', borderRadius: 2,
+          color: '#f2c94c', border: '1px solid rgba(242,201,76,0.45)',
+          backgroundColor: 'rgba(242,201,76,0.08)', whiteSpace: 'nowrap',
+        }}>GF</span>
+      )}
+    </span>
+  )
+}
+
 function ContactForm() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', purpose: '', message: '', botField: '' })
   const [submitted, setSubmitted] = useState(false)
@@ -342,6 +366,10 @@ export default function App() {
             <h2 style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 'clamp(36px, 5vw, 60px)', fontWeight: 900, letterSpacing: '0.06em', lineHeight: 1, color: C.white }}>
               Our Menu
             </h2>
+            <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 14 }}>
+              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', color: '#9ee65f' }}>🌿 VEG = VEGETARIAN</span>
+              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', color: '#f2c94c' }}>GF = GLUTEN FREE</span>
+            </div>
           </div>
 
           {/* Two-column layout */}
@@ -363,14 +391,8 @@ export default function App() {
                   flexShrink: 0,
                 }}>1</div>
                 <h3 style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 'clamp(20px, 2.5vw, 28px)', letterSpacing: '0.06em', color: C.white, margin: 0, flex: 1, lineHeight: 1 }}>
-                  Choose Your Dumpling
+                  Any Entree{menu.settings.entreePrice !== null ? ` ${money(menu.settings.entreePrice)}` : ''}
                 </h3>
-                {menu.settings.entreePrice !== null && (
-                  <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                    <div style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 42, color: C.red, lineHeight: 1 }}>{money(menu.settings.entreePrice)}</div>
-                    <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', color: C.white40, textTransform: 'uppercase', marginTop: 3 }}>per order</div>
-                  </div>
-                )}
               </div>
 
               {/* Dumpling list */}
@@ -407,6 +429,7 @@ export default function App() {
                             {item.badge}
                           </span>
                         )}
+                        <DietaryBadges vegetarian={item.vegetarian} glutenFree={item.glutenFree} />
                         {item.soldOut && (
                           <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', padding: '3px 8px', backgroundColor: C.red, color: C.white, borderRadius: 1, flexShrink: 0 }}>
                             SOLD OUT
@@ -440,24 +463,44 @@ export default function App() {
                   </h3>
                 </div>
 
-                {/* Equation */}
+                {/* Combo choices */}
                 <div style={{
-                  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12,
-                  padding: '18px 0', borderTop: `1px solid ${C.white10}`, borderBottom: `1px solid ${C.white10}`,
+                  padding: '16px 0', borderTop: `1px solid ${C.white10}`, borderBottom: `1px solid ${C.white10}`,
                   marginBottom: 22,
                 }}>
                   {[
-                    { icon: '🥟', label: 'Any Dumpling' },
-                    null,
-                    { icon: '🍟', label: 'Side' },
-                    null,
-                    { icon: '🥤', label: 'Drink' },
-                  ].map((item, i) => item === null ? (
-                    <span key={i} style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 24, color: C.red, lineHeight: 1 }}>+</span>
-                  ) : (
-                    <div key={i} style={{ textAlign: 'center' }}>
-                      <div style={{ fontSize: 30, lineHeight: 1 }}>{item.icon}</div>
-                      <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: '0.09em', color: C.white40, textTransform: 'uppercase', marginTop: 6 }}>{item.label}</div>
+                    [
+                      { icon: '🍽️', label: 'Any Entree' },
+                      null,
+                      { icon: '🍟', label: 'Side' },
+                      null,
+                      { icon: '🥤', label: 'Drink' },
+                    ],
+                    [
+                      { icon: '🍽️', label: 'Any Entree' },
+                      null,
+                      { icon: '🍟', label: 'Side' },
+                      null,
+                      { icon: '🍟', label: 'Side' },
+                    ],
+                  ].map((row, rowIndex) => (
+                    <div key={rowIndex}>
+                      {rowIndex === 1 && (
+                        <div style={{
+                          textAlign: 'center', fontFamily: "'Bebas Neue', Impact, sans-serif",
+                          fontSize: 16, letterSpacing: '0.12em', color: C.red, margin: '8px 0',
+                        }}>OR</div>
+                      )}
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
+                        {row.map((item, i) => item === null ? (
+                          <span key={i} style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 22, color: C.red, lineHeight: 1 }}>+</span>
+                        ) : (
+                          <div key={i} style={{ textAlign: 'center', minWidth: 58 }}>
+                            <div style={{ fontSize: 27, lineHeight: 1 }}>{item.icon}</div>
+                            <div style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.08em', color: C.white40, textTransform: 'uppercase', marginTop: 5 }}>{item.label}</div>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -482,9 +525,9 @@ export default function App() {
                 <p style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.18em', color: C.red, textTransform: 'uppercase', marginBottom: 18 }}>
                   Choose Your Side
                 </p>
-                <div style={{ display: 'flex', gap: 2 }}>
-                  {chips.map((chip, i) => (
-                    <div key={i} style={{ flex: 1, backgroundColor: C.bg, overflow: 'hidden' }}>
+                <div className="side-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
+                  {chips.slice(0, 4).map((chip, i) => (
+                    <div key={i} style={{ backgroundColor: C.bg, overflow: 'hidden' }}>
                       <img src={getMenuImage(chip)} alt={chip.name} loading="lazy" decoding="async" style={{ width: '100%', height: 90, objectFit: 'cover', display: 'block' }} />
                       <div style={{ padding: '12px 14px' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 5 }}>
@@ -492,6 +535,9 @@ export default function App() {
                           {menu.settings.chipsPrice !== null && (
                             <div style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 17, color: C.red, letterSpacing: '0.06em', flexShrink: 0 }}>{money(menu.settings.chipsPrice)}</div>
                           )}
+                        </div>
+                        <div style={{ marginBottom: 7 }}>
+                          <DietaryBadges vegetarian={chip.vegetarian} glutenFree={chip.glutenFree} />
                         </div>
                         <p style={{ fontSize: 14, color: C.white55, lineHeight: 1.55, margin: 0 }}>{chip.description}</p>
                       </div>
