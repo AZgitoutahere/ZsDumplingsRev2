@@ -507,7 +507,7 @@ export default function App() {
 
                 {/* Combo price (only shown when configured) */}
                 {menu.settings.comboPrice !== null && (
-                  <div style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 58, color: C.red, lineHeight: 1, letterSpacing: '0.04em' }}>
+                  <div style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 58, textAlign: 'center', color: C.red, lineHeight: 1, letterSpacing: '0.04em' }}>
                     {money(menu.settings.comboPrice)}
                   </div>
                 )}
