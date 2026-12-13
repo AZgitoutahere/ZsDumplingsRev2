@@ -466,7 +466,7 @@ export default function App() {
                 {/* Combo choices */}
                 <div style={{
                   padding: '16px 0', borderTop: `1px solid ${C.white10}`, borderBottom: `1px solid ${C.white10}`,
-                  marginBottom: 22,
+                  marginBottom: menu.settings.comboPrice !== null ? 22 : 0,
                 }}>
                   {[
                     [
@@ -505,19 +505,12 @@ export default function App() {
                   ))}
                 </div>
 
-                {/* Price + description */}
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 18 }}>
-                  {menu.settings.comboPrice !== null && (
-                    <div style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 58, color: C.red, lineHeight: 1, letterSpacing: '0.04em', flexShrink: 0 }}>
-                      {money(menu.settings.comboPrice)}
-                    </div>
-                  )}
-                  <div style={{ paddingTop: 8 }}>
-                    <p style={{ fontSize: 15, color: C.white55, lineHeight: 1.65, margin: 0 }}>
-                      {menu.settings.comboDescription}
-                    </p>
+                {/* Combo price (only shown when configured) */}
+                {menu.settings.comboPrice !== null && (
+                  <div style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 58, color: C.red, lineHeight: 1, letterSpacing: '0.04em' }}>
+                    {money(menu.settings.comboPrice)}
                   </div>
-                </div>
+                )}
               </div>
 
               {/* CHIPS */}
