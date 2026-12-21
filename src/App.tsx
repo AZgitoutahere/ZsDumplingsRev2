@@ -519,7 +519,7 @@ export default function App() {
                   Choose Your Side
                 </p>
                 <div className="side-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
-                  {chips.slice(0, 4).map((chip, i) => (
+                  {chips.map((chip, i) => (
                     <div key={i} style={{ backgroundColor: C.bg, overflow: 'hidden' }}>
                       <img src={getMenuImage(chip)} alt={chip.name} loading="lazy" decoding="async" style={{ width: '100%', height: 90, objectFit: 'cover', display: 'block' }} />
                       <div style={{ padding: '12px 14px' }}>
