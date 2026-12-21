@@ -391,7 +391,9 @@ export default function App() {
                   flexShrink: 0,
                 }}>1</div>
                 <h3 style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 'clamp(20px, 2.5vw, 28px)', letterSpacing: '0.06em', color: C.white, margin: 0, flex: 1, lineHeight: 1 }}>
-                  Any Entree{menu.settings.entreePrice !== null ? ` ${money(menu.settings.entreePrice)}` : ''}
+                  ANY ENTREE{menu.settings.entreePrice !== null && (
+                    <> <span style={{ whiteSpace: 'nowrap' }}>- <span style={{ color: C.red }}>{money(menu.settings.entreePrice)}</span></span></>
+                  )}
                 </h3>
               </div>
 
