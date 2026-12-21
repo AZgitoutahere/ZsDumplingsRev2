@@ -459,14 +459,15 @@ export default function App() {
                     flexShrink: 0,
                   }}>2</div>
                   <h3 style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 'clamp(20px, 2.2vw, 28px)', letterSpacing: '0.06em', color: C.white, margin: 0, lineHeight: 1 }}>
-                    Make It a Combo!
+                    MAKE IT A COMBO{menu.settings.comboPrice !== null && (
+                      <> <span style={{ whiteSpace: 'nowrap' }}>- <span style={{ color: C.red }}>{money(menu.settings.comboPrice)}</span></span></>
+                    )}
                   </h3>
                 </div>
 
                 {/* Combo choices */}
                 <div style={{
                   padding: '16px 0', borderTop: `1px solid ${C.white10}`, borderBottom: `1px solid ${C.white10}`,
-                  marginBottom: menu.settings.comboPrice !== null ? 22 : 0,
                 }}>
                   {[
                     [
@@ -505,12 +506,6 @@ export default function App() {
                   ))}
                 </div>
 
-                {/* Combo price (only shown when configured) */}
-                {menu.settings.comboPrice !== null && (
-                  <div style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 58, textAlign: 'center', color: C.red, lineHeight: 1, letterSpacing: '0.04em' }}>
-                    {money(menu.settings.comboPrice)}
-                  </div>
-                )}
               </div>
 
               {/* CHIPS */}
