@@ -35,6 +35,34 @@ const INPUT = {
   transition: 'border-color 0.2s',
 }
 
+// The toy is a smiling steamed bao in a bamboo basket, not a potsticker.
+function SquishyBaoIcon() {
+  return (
+    <svg viewBox="0 0 48 40" width="36" height="30" aria-hidden="true"
+      style={{ display: 'inline-block', verticalAlign: 'middle' }}>
+      {/* Steamer base and rim */}
+      <path d="M2 24v8c0 4 9.1 7 18 7s18-3 18-7v-8" fill="#e6ad72" stroke="#b97e46" strokeWidth="1.2" />
+      <ellipse cx="20" cy="24" rx="18" ry="6.3" fill="#f6cc94" stroke="#b97e46" strokeWidth="1.2" />
+      {/* Round steamed bao */}
+      <path d="M5 24c0-8.8 6.7-17.5 15-17.5S35 15.2 35 24c0 3.7-6.9 5.5-15 5.5S5 27.7 5 24Z"
+        fill="#fff6df" stroke="#dbc5a5" strokeWidth="1.1" />
+      <path d="M16 9c1.2 1.3 2.5 2.3 4 2.5M24 9c-1.2 1.3-2.5 2.3-4 2.5" fill="none" stroke="#e4d4b9" strokeWidth="1" strokeLinecap="round" />
+      <ellipse cx="14.2" cy="20.2" rx="2.4" ry="2.8" fill="#422b20" />
+      <ellipse cx="25.8" cy="20.2" rx="2.4" ry="2.8" fill="#422b20" />
+      <circle cx="14.9" cy="19.1" r=".75" fill="#fff" />
+      <circle cx="26.5" cy="19.1" r=".75" fill="#fff" />
+      <path d="M17.7 24q2.3 3 4.6 0" fill="none" stroke="#422b20" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M9.6 24l1.4 1M28.9 24l1.4 1" stroke="#e6a48b" strokeWidth="1.8" strokeLinecap="round" />
+      {/* Lid tilted behind the toy, with bamboo weave */}
+      <g transform="rotate(-39 36.5 16.5)">
+        <ellipse cx="36.5" cy="16.5" rx="7.4" ry="17" fill="#e3ad74" stroke="#b97e46" strokeWidth="1.1" />
+        <ellipse cx="35.6" cy="15.6" rx="5.8" ry="14.4" fill="#f7d3a2" stroke="#edc18b" strokeWidth=".9" />
+        <path d="M32.1 7.5l7 5M30.7 13l9.5 6.5M31.7 20.4l6.6 4.8M39 7l-7.8 7M40.3 15l-8.4 7" stroke="#d8ad78" strokeWidth=".8" fill="none" strokeLinecap="round" />
+      </g>
+    </svg>
+  )
+}
+
 function DietaryBadges({ vegetarian, glutenFree, spicy }: { vegetarian?: boolean; glutenFree?: boolean; spicy?: boolean }) {
   if (!vegetarian && !glutenFree && !spicy) return null
   return (
@@ -500,7 +528,7 @@ export default function App() {
                       null,
                       { icon: '🍟', label: 'Side' },
                       null,
-                      { icon: '🥟', label: 'Squishy Dumpling Toy' },
+                      { icon: <SquishyBaoIcon />, label: 'Squishy Dumpling Toy' },
                     ],
                   ].map((row, rowIndex) => (
                     <div key={rowIndex}>
