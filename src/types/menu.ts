@@ -11,6 +11,7 @@ export interface MenuItem {
   badge?: string
   vegetarian?: boolean
   glutenFree?: boolean
+  spicy?: boolean
   active: boolean
   soldOut: boolean
 }

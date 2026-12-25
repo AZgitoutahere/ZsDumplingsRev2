@@ -24,7 +24,7 @@ export const FALLBACK_MENU: MenuContent = {
     comboPrice: 16,
     chipsPrice: 3,
     drinksPrice: 4,
-    comboDescription: 'Choose any entree with a side and drink, or any entree with two sides.',
+    comboDescription: 'Choose any entree with a side and drink, two sides, or a side and a squishy dumpling toy (kids meal).',
     drinksDescription: 'Refreshing drinks to complete your meal.',
     drinksOptions: 'Homemade Strawberry, Mango, Lychee, and Plain Lemonade',
     menuNotice: 'Bao made fresh daily. Menu subject to availability. Follow us on Instagram for daily specials.',
@@ -53,7 +53,7 @@ export const FALLBACK_MENU: MenuContent = {
       id: 'beef-chili-oil', section: 'dumpling', sortOrder: 40,
       name: 'Beef Dumplings with Chili Oil',
       description: 'Eight boiled beef dumplings tossed in our house chili oil with garlic and sesame. Bold and unapologetic.',
-      imageKey: 'beef-dumplings-chili-oil', active: true, soldOut: false,
+      imageKey: 'beef-dumplings-chili-oil', spicy: true, active: true, soldOut: false,
     },
     {
       id: 'vegetarian-bao', section: 'dumpling', sortOrder: 50,
@@ -65,7 +65,7 @@ export const FALLBACK_MENU: MenuContent = {
       id: 'wild-chips', section: 'chip', sortOrder: 10,
       name: "Z's Wild Chips",
       description: 'Our house specialty spiced potato chips. The tingling heat could be addictive.',
-      imageKey: 'zs-wild-chips', vegetarian: true, glutenFree: true, active: true, soldOut: false,
+      imageKey: 'zs-wild-chips', vegetarian: true, glutenFree: true, spicy: true, active: true, soldOut: false,
     },
     {
       id: 'cucumber-salad', section: 'chip', sortOrder: 20,

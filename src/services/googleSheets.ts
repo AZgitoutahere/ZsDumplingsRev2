@@ -89,6 +89,7 @@ function parseItems(text: string): MenuItem[] {
         badge: row.badge || undefined,
         vegetarian: bool(row.vegetarian, false),
         glutenFree: bool(row.gluten_free || row.glutenfree, false),
+        spicy: bool(row.spicy, false),
         active: bool(row.active, true),
         soldOut: bool(row.sold_out, false),
       }

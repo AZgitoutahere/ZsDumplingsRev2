@@ -44,7 +44,7 @@ When deploying to Vercel or Netlify, add the same variables in the hosting dashb
 Edit these rows in `Site_Settings`:
 
 - `entree_price`: one price used for every dumpling entrée
-- `combo_price`: complete combo price
+- `combo_price`: complete combo price (including the kids meal option)
 - `chips_price`: price shown for every chip choice
 - `drinks_price`: price shown for drinks
 
@@ -64,6 +64,7 @@ Add a new row to `Menu_Items`:
 - `badge`: optional label such as `Limited Special`
 - `active`: `TRUE` to show it, `FALSE` to hide it
 - `sold_out`: `TRUE` to keep it visible with a Sold Out badge
+- `spicy`: `TRUE` to show the fire icon, `FALSE` or blank for no icon
 
 For a truly new photo, put a public direct image URL in `image_url`. Adding a new row does not require changing the website code.
 
